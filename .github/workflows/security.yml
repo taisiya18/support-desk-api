@@ -1,0 +1,48 @@
+name: Security scans
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  component-and-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t support-desk-api:ci .
+
+      # Фиксирует версию исходников и идентификатор проверенного образа.
+      - name: Record checked identity
+        shell: bash
+        run: |
+          mkdir -p security-evidence
+          {
+            echo "checked_commit=$(git rev-parse HEAD)"
+            echo "event_commit=$GITHUB_SHA"
+            echo "run_id=$GITHUB_RUN_ID"
+            echo "run_attempt=$GITHUB_RUN_ATTEMPT"
+            echo "event=$GITHUB_EVENT_NAME"
+            echo "image_id=$(docker image inspect support-desk-api:ci --format '{{.Id}}')"
+          } > security-evidence/run-info.txt
+
+      # Отчеты не останавливают сборку: критерий допуска к выпуску вводится на S13.
+      - name: SBOM, SCA and image scan
+        run: bash scripts/collect-ci.sh
+
+      - name: Upload security evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: security-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: security-evidence/
+          if-no-files-found: warn
+          retention-days: 30
