@@ -1,0 +1,262 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a22071-756c-74c1-b3c7-534a8120c620",
+  "CreatedAt": "2026-11-28T04:37:16.268312718Z",
+  "ArtifactName": "src/SupportDesk.Api",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "packages.lock.json",
+      "Class": "lang-pkgs",
+      "Type": "nuget",
+      "Packages": [
+        {
+          "ID": "Microsoft.EntityFrameworkCore.Sqlite@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore.Sqlite",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore.Sqlite@10.0.10",
+            "UID": "23ebc1774d5741bc"
+          },
+          "Version": "10.0.10",
+          "Relationship": "direct",
+          "DependsOn": [
+            "SQLitePCLRaw.core@2.1.12",
+            "Microsoft.EntityFrameworkCore.Sqlite.Core@10.0.10",
+            "Microsoft.Extensions.DependencyModel@10.0.10",
+            "SQLitePCLRaw.bundle_e_sqlite3@2.1.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5,
+              "EndLine": 16
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+          "Name": "SQLitePCLRaw.bundle_e_sqlite3",
+          "Identifier": {
+            "PURL": "pkg:nuget/SQLitePCLRaw.bundle_e_sqlite3@2.1.12",
+            "UID": "93636076ffbbfb40"
+          },
+          "Version": "2.1.12",
+          "Relationship": "direct",
+          "DependsOn": [
+            "SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+            "SQLitePCLRaw.provider.e_sqlite3@2.1.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 17,
+              "EndLine": 26
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.Data.Sqlite.Core@10.0.10",
+          "Name": "Microsoft.Data.Sqlite.Core",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.Data.Sqlite.Core@10.0.10",
+            "UID": "748be55ed208eb52"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "SQLitePCLRaw.core@2.1.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 27,
+              "EndLine": 34
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.EntityFrameworkCore@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore@10.0.10",
+            "UID": "c3f51e1051d4ed06"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "Microsoft.EntityFrameworkCore.Abstractions@10.0.10",
+            "Microsoft.EntityFrameworkCore.Analyzers@10.0.10"
+          ],
+          "Locations": [
+            {
+              "StartLine": 35,
+              "EndLine": 43
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.EntityFrameworkCore.Abstractions@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore.Abstractions",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore.Abstractions@10.0.10",
+            "UID": "d9d8b4d428ccf2f0"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 44,
+              "EndLine": 48
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.EntityFrameworkCore.Analyzers@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore.Analyzers",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore.Analyzers@10.0.10",
+            "UID": "ba71ae30ee122153"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 49,
+              "EndLine": 53
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.EntityFrameworkCore.Relational@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore.Relational",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore.Relational@10.0.10",
+            "UID": "e4500946a5810209"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "Microsoft.EntityFrameworkCore@10.0.10"
+          ],
+          "Locations": [
+            {
+              "StartLine": 54,
+              "EndLine": 61
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.EntityFrameworkCore.Sqlite.Core@10.0.10",
+          "Name": "Microsoft.EntityFrameworkCore.Sqlite.Core",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.EntityFrameworkCore.Sqlite.Core@10.0.10",
+            "UID": "760e4325a8bc6639"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "Microsoft.Data.Sqlite.Core@10.0.10",
+            "Microsoft.EntityFrameworkCore.Relational@10.0.10",
+            "Microsoft.Extensions.DependencyModel@10.0.10",
+            "SQLitePCLRaw.core@2.1.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 62,
+              "EndLine": 72
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "Microsoft.Extensions.DependencyModel@10.0.10",
+          "Name": "Microsoft.Extensions.DependencyModel",
+          "Identifier": {
+            "PURL": "pkg:nuget/Microsoft.Extensions.DependencyModel@10.0.10",
+            "UID": "dbb5eccd1f24207b"
+          },
+          "Version": "10.0.10",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 73,
+              "EndLine": 77
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "SQLitePCLRaw.core@2.1.12",
+          "Name": "SQLitePCLRaw.core",
+          "Identifier": {
+            "PURL": "pkg:nuget/SQLitePCLRaw.core@2.1.12",
+            "UID": "5b158a152980e440"
+          },
+          "Version": "2.1.12",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 78,
+              "EndLine": 82
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+          "Name": "SQLitePCLRaw.lib.e_sqlite3",
+          "Identifier": {
+            "PURL": "pkg:nuget/SQLitePCLRaw.lib.e_sqlite3@2.1.12",
+            "UID": "13a2c9957685cf79"
+          },
+          "Version": "2.1.12",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 83,
+              "EndLine": 87
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        },
+        {
+          "ID": "SQLitePCLRaw.provider.e_sqlite3@2.1.12",
+          "Name": "SQLitePCLRaw.provider.e_sqlite3",
+          "Identifier": {
+            "PURL": "pkg:nuget/SQLitePCLRaw.provider.e_sqlite3@2.1.12",
+            "UID": "483cff5b5d3cc17e"
+          },
+          "Version": "2.1.12",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "SQLitePCLRaw.core@2.1.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 88,
+              "EndLine": 95
+            }
+          ],
+          "AnalyzedBy": "nuget"
+        }
+      ]
+    }
+  ]
+}
