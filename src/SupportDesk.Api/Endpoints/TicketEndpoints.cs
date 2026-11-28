@@ -196,10 +196,24 @@ public static class TicketEndpoints
             return denied;
         }
 
+        // Условие "новое и без ответственного" проверяется еще раз в самой записи,
+        // одной командой к базе. Если обращение успел взять другой специалист,
+        // строка не изменится и запрос получит отказ, ответственный не заменяется (SR-04).
+        int updated = await db.Tickets
+            .Where(t => t.Id == id && t.Status == TicketStatus.New && t.AssigneeId == null)
+            .ExecuteUpdateAsync(setters =>
+            {
+                setters.SetProperty(t => t.AssigneeId, (int?)subject.Id);
+                setters.SetProperty(t => t.Status, TicketStatus.InProgress);
+            }, ct);
+
+        if (updated == 0)
+        {
+            return Deny(AccessDecision.Forbidden)!;
+        }
+
         ticket!.AssigneeId = subject.Id;
         ticket.Status = TicketStatus.InProgress;
-        await db.SaveChangesAsync(ct);
-
         return Results.Ok(Summary(ticket));
     }
 
