@@ -73,6 +73,7 @@ app.UseMiddleware<SessionAuthMiddleware>();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous();
 
 app.MapAuthEndpoints();
+app.MapTicketEndpoints();
 
 app.Run();
 
