@@ -48,8 +48,22 @@ using (var scope = app.Services.CreateScope())
     AccountSeeder.Seed(db, builder.Configuration, logger);
 }
 
+// Запрет угадывания типа содержимого во всех ответах, включая 401 и ответ об ошибке (F-06).
+// Обработчик ошибок очищает заголовки перед повторным проходом, поэтому заголовок
+// ставится в момент отправки ответа, а не в начале обработки запроса.
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return Task.CompletedTask;
+    });
+
+    await next(context);
+});
+
 // Общий ответ об ошибке без подробностей (D-03, «Поведение при сбое»).
-// Стоит первым, поэтому перехватывает исключение раньше страницы ошибок
+// Стоит до маршрутизации и обработчиков, поэтому перехватывает исключение раньше страницы ошибок
 // для разработчика, которую ASP.NET Core включает в окружении Development.
 // Некорректный запрос клиента и внутренний сбой различаются кодом ответа.
 app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
