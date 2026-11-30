@@ -1,0 +1,118 @@
+openapi: 3.0.3
+info:
+  title: Support Desk API
+  version: "1.0"
+servers:
+  - url: http://app:8080
+paths:
+  /health:
+    get:
+      responses:
+        "200": { description: service is up }
+  /auth/login:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+            # Заведомо неверные данные: ZAP не должен подбирать пароли.
+            example: { login: dast-unknown, password: wrong-password }
+      responses:
+        "200": { description: session issued }
+        "401": { description: invalid login or password }
+  /me:
+    get:
+      responses:
+        "200": { description: current account }
+        "401": { description: session required }
+  /tickets:
+    get:
+      responses:
+        "200": { description: ticket list }
+        "401": { description: session required }
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateTicketRequest" }
+            example: { subject: zap subject, description: zap description }
+      responses:
+        "201": { description: created }
+        "403": { description: not allowed for role }
+  /tickets/{id}:
+    get:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      responses:
+        "200": { description: ticket }
+        "404": { description: not found or not own }
+  /tickets/{id}/messages:
+    post:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      requestBody: { $ref: "#/components/requestBodies/Text" }
+      responses:
+        "200": { description: added }
+        "403": { description: not allowed }
+        "404": { description: not found or not own }
+  /tickets/{id}/notes:
+    post:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      requestBody: { $ref: "#/components/requestBodies/Text" }
+      responses:
+        "200": { description: added }
+        "403": { description: not allowed }
+  /tickets/{id}/take:
+    post:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      responses:
+        "200": { description: taken }
+        "403": { description: not allowed }
+  /tickets/{id}/close:
+    post:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CloseTicketRequest" }
+            example: { resolution: zap resolution }
+      responses:
+        "200": { description: closed }
+        "403": { description: not allowed }
+  /tickets/{id}/reopen:
+    post:
+      parameters: [ { $ref: "#/components/parameters/TicketId" } ]
+      requestBody: { $ref: "#/components/requestBodies/Text" }
+      responses:
+        "200": { description: reopened }
+        "403": { description: not allowed }
+        "404": { description: not found or not own }
+components:
+  parameters:
+    TicketId:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+      example: 1
+  requestBodies:
+    Text:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/TextRequest" }
+          example: { text: zap text }
+  schemas:
+    LoginRequest:
+      type: object
+      properties: { login: { type: string }, password: { type: string } }
+    CreateTicketRequest:
+      type: object
+      properties: { subject: { type: string }, description: { type: string } }
+    TextRequest:
+      type: object
+      properties: { text: { type: string } }
+    CloseTicketRequest:
+      type: object
+      properties: { resolution: { type: string } }

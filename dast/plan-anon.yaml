@@ -1,0 +1,48 @@
+# Анонимный проход: без заголовка Authorization.
+env:
+  contexts:
+    - name: support-desk
+      urls:
+        - http://app:8080
+      includePaths:
+        - 'http://app:8080/(health|me|auth/login|tickets.*)'
+  parameters:
+    failOnError: true
+    failOnWarning: true
+    progressToStdout: true
+    maxDuration: 210
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/openapi.yaml
+      targetUrl: http://app:8080
+      context: support-desk
+      maxMessages: 20
+  - type: requestor
+    requests:
+      - name: anonymous-health
+        url: http://app:8080/health
+        method: GET
+        responseCode: 200
+      - name: anonymous-tickets-denied
+        url: http://app:8080/tickets
+        method: GET
+        responseCode: 401
+      - name: anonymous-ticket-denied
+        url: http://app:8080/tickets/1
+        method: GET
+        responseCode: 401
+      - name: anonymous-me-denied
+        url: http://app:8080/me
+        method: GET
+        responseCode: 401
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/reports
+      reportFile: anon.json
+      reportTitle: support-desk anonymous DAST
+      displayReport: false

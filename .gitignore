@@ -29,3 +29,6 @@ reports/
 # Отчеты и кэш сканеров при локальном запуске collect-ci.sh
 security-evidence/
 .trivy-cache/
+
+# Сырые отчеты ZAP, в репозиторий едут только сохраненные копии в docs/scans/raw
+dast/reports/

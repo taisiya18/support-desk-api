@@ -1,0 +1,49 @@
+# Проход от пользователя A. Сессию передает переменная ZAP_AUTH_HEADER_VALUE
+# в compose.dast.yaml. Обращение 1 принадлежит A, обращение 2 пользователю B.
+env:
+  contexts:
+    - name: support-desk
+      urls:
+        - http://app:8080
+      includePaths:
+        - 'http://app:8080/(health|me|auth/login|tickets.*)'
+  parameters:
+    failOnError: true
+    failOnWarning: true
+    progressToStdout: true
+    maxDuration: 210
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/openapi.yaml
+      targetUrl: http://app:8080
+      context: support-desk
+      maxMessages: 20
+  - type: requestor
+    requests:
+      - name: user-me-allowed
+        url: http://app:8080/me
+        method: GET
+        responseCode: 200
+      - name: user-tickets-allowed
+        url: http://app:8080/tickets
+        method: GET
+        responseCode: 200
+      - name: user-own-ticket-allowed
+        url: http://app:8080/tickets/1
+        method: GET
+        responseCode: 200
+      - name: user-foreign-ticket-hidden
+        url: http://app:8080/tickets/2
+        method: GET
+        responseCode: 404
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/reports
+      reportFile: user.json
+      reportTitle: support-desk user DAST
+      displayReport: false

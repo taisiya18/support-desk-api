@@ -1,0 +1,75 @@
+# Изолированный стенд динамической проверки (S12). Отдельный проект Compose
+# и отдельный порт, поэтому основной стенд из compose.yaml не затрагивается.
+# База живет в контейнере и пересоздается при каждом запуске scripts/dast.ps1.
+# Пароли учетных записей и сессии генерирует скрипт, в репозитории их нет.
+name: support-desk-dast
+
+services:
+  app:
+    build: .
+    image: support-desk-api:dast
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      SeedAccounts__0__Login: dast-user-a
+      SeedAccounts__0__DisplayName: DAST User A
+      SeedAccounts__0__Role: User
+      SeedAccounts__0__Password: ${DAST_USER_A_PASSWORD:?run scripts/dast.ps1}
+      SeedAccounts__1__Login: dast-user-b
+      SeedAccounts__1__DisplayName: DAST User B
+      SeedAccounts__1__Role: User
+      SeedAccounts__1__Password: ${DAST_USER_B_PASSWORD:?run scripts/dast.ps1}
+      SeedAccounts__2__Login: dast-spec-1
+      SeedAccounts__2__DisplayName: DAST Specialist
+      SeedAccounts__2__Role: Specialist
+      SeedAccounts__2__Password: ${DAST_SPECIALIST_PASSWORD:?run scripts/dast.ps1}
+    # Порт открыт только на локальном интерфейсе, для подготовки данных и ручных проверок.
+    ports:
+      - "127.0.0.1:18080:8080"
+    networks:
+      - host_access
+      - dast_internal
+
+  # Контейнеры ZAP подключены только к внутренней сети без выхода наружу,
+  # поэтому достать они могут лишь приложение по адресу http://app:8080.
+  zap-anon:
+    image: ${ZAP_IMAGE:?run scripts/dast.ps1}
+    profiles: [scan]
+    depends_on: [app]
+    volumes:
+      - ./dast:/zap/wrk:rw
+    working_dir: /zap/wrk
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/plan-anon.yaml"]
+    networks: [dast_internal]
+
+  zap-user:
+    image: ${ZAP_IMAGE:?run scripts/dast.ps1}
+    profiles: [scan]
+    depends_on: [app]
+    environment:
+      ZAP_AUTH_HEADER: Authorization
+      ZAP_AUTH_HEADER_VALUE: "Bearer ${DAST_USER_SESSION:?run scripts/dast.ps1}"
+      ZAP_AUTH_HEADER_SITE: "app:8080"
+    volumes:
+      - ./dast:/zap/wrk:rw
+    working_dir: /zap/wrk
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/plan-user.yaml"]
+    networks: [dast_internal]
+
+  zap-specialist:
+    image: ${ZAP_IMAGE:?run scripts/dast.ps1}
+    profiles: [scan]
+    depends_on: [app]
+    environment:
+      ZAP_AUTH_HEADER: Authorization
+      ZAP_AUTH_HEADER_VALUE: "Bearer ${DAST_SPECIALIST_SESSION:?run scripts/dast.ps1}"
+      ZAP_AUTH_HEADER_SITE: "app:8080"
+    volumes:
+      - ./dast:/zap/wrk:rw
+    working_dir: /zap/wrk
+    command: ["zap.sh", "-cmd", "-autorun", "/zap/wrk/plan-specialist.yaml"]
+    networks: [dast_internal]
+
+networks:
+  host_access: {}
+  dast_internal:
+    internal: true

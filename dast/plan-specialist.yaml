@@ -1,0 +1,44 @@
+# Проход от специалиста S1, ответственного за обращение 1.
+env:
+  contexts:
+    - name: support-desk
+      urls:
+        - http://app:8080
+      includePaths:
+        - 'http://app:8080/(health|me|auth/login|tickets.*)'
+  parameters:
+    failOnError: true
+    failOnWarning: true
+    progressToStdout: true
+    maxDuration: 210
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/openapi.yaml
+      targetUrl: http://app:8080
+      context: support-desk
+      maxMessages: 20
+  - type: requestor
+    requests:
+      - name: specialist-tickets-allowed
+        url: http://app:8080/tickets
+        method: GET
+        responseCode: 200
+      - name: specialist-ticket-1-allowed
+        url: http://app:8080/tickets/1
+        method: GET
+        responseCode: 200
+      - name: specialist-ticket-2-allowed
+        url: http://app:8080/tickets/2
+        method: GET
+        responseCode: 200
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/reports
+      reportFile: specialist.json
+      reportTitle: support-desk specialist DAST
+      displayReport: false
