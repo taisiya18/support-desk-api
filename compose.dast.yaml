@@ -48,7 +48,7 @@ services:
     environment:
       ZAP_AUTH_HEADER: Authorization
       ZAP_AUTH_HEADER_VALUE: "Bearer ${DAST_USER_SESSION:?run scripts/dast.ps1}"
-      ZAP_AUTH_HEADER_SITE: "app:8080"
+      ZAP_AUTH_HEADER_SITE: "app"
     volumes:
       - ./dast:/zap/wrk:rw
     working_dir: /zap/wrk
@@ -62,7 +62,7 @@ services:
     environment:
       ZAP_AUTH_HEADER: Authorization
       ZAP_AUTH_HEADER_VALUE: "Bearer ${DAST_SPECIALIST_SESSION:?run scripts/dast.ps1}"
-      ZAP_AUTH_HEADER_SITE: "app:8080"
+      ZAP_AUTH_HEADER_SITE: "app"
     volumes:
       - ./dast:/zap/wrk:rw
     working_dir: /zap/wrk
