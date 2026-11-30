@@ -7,7 +7,7 @@
 **Коды участников:** `M1`  
 **Статус ранней калибровки:** `черновик`
 
-**Документы проекта:** [требования безопасности](docs/security-requirements.md), [модель угроз](docs/threat-model.md), [проектные решения](docs/design-decisions.md), [свидетельства проверок](docs/evidence.md), [цепочки автоматизированных проверок](docs/scans/AVC-01.md), [реестр находок](docs/scans/findings-register.md), [вклад участников](CONTRIBUTIONS.md), [AI_USAGE.md](AI_USAGE.md)
+**Документы проекта:** [требования безопасности](docs/security-requirements.md), [модель угроз](docs/threat-model.md), [проектные решения](docs/design-decisions.md), [свидетельства проверок](docs/evidence.md), цепочки автоматизированных проверок [AVC-01](docs/scans/AVC-01.md), [AVC-02](docs/scans/AVC-02.md), [AVC-03](docs/scans/AVC-03.md), [AVC-04](docs/scans/AVC-04.md) и [AVC-05](docs/scans/AVC-05.md), [реестр находок](docs/scans/findings-register.md), [индекс свидетельств](docs/evidence-index.md), [решение о выпуске](docs/release-decision.md), [вклад участников](CONTRIBUTIONS.md), [AI_USAGE.md](AI_USAGE.md)
 
 ## 1. Назначение
 
