@@ -1,0 +1,31 @@
+﻿{
+    "stage":  "before",
+    "capturedAtUtc":  "2026-11-30T14:53:48.5805251Z",
+    "gitCommit":  "fd9e6849f3ad6e327cffa05036d43fc87ba53ffc",
+    "gitWorkingTreeDirty":  false,
+    "appImageId":  "sha256:5258934fa160608b066a1f416ffd9dfbad0e11f80ef1988cc72af584e9948a40",
+    "zapImageReference":  "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "zapImageId":  "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "scanScope":  "http://app:8080/(health|me|auth/login|tickets.*)",
+    "passes":  [
+                   "anonymous",
+                   "user A (Bearer session)",
+                   "specialist S1 (Bearer session)"
+               ],
+    "activeScan":  false,
+    "sourceSha256":  {
+                         "compose.dast.yaml":  "95708064FC7D29325CBEF0457ABD6AA5587AA54C40E0783AB89367B6C9B281B4",
+                         "Dockerfile":  "4DFE9F3B83BED025F748757936DE11955159BB282591E6130601F59A4BBF4A1D",
+                         "dast/openapi.yaml":  "0E757A358A456C8E46AD0D9E69F16560E3C6581951A1EDF758988AD7F6771349",
+                         "dast/plan-anon.yaml":  "EACC57233930FC5809C5390F1DCE49FED16DB15FD2A13B84A85208BF52467508",
+                         "dast/plan-user.yaml":  "340DF1CC52181CCAF8155F407E5CB86E5F006680D9F6511AD007BCF2E5388A99",
+                         "dast/plan-specialist.yaml":  "E47B468F779461FCEA18AB04042CBD2D6CD361DAAC058D9627CDBEB9E09E26EE",
+                         "src/SupportDesk.Api/Program.cs":  "7E1A9EA28FAB87CF339B19F355C5688630CC2E2DBE8262DD031EF636DCDA9E95"
+                     },
+    "reportSha256":  {
+                         "anon.json":  "E77291CC307B75F8A1397DBEF06BDEF97F2E6A6C2381B1BEDB56CC036F8E8530",
+                         "user.json":  "7EE53BE987840C6A440BDF539771460743878E387C4821A35673BD467874D9CB",
+                         "specialist.json":  "0BF6F4F05E27CF2127D22A379A000C7F78AC7F27A009D81D131DD3541CD4813E"
+                     },
+    "manualChecksSha256":  "FDE6C3FA35D01D7839C9491BED6301306B4FE50B586E9CA570D484263FC42D39"
+}
