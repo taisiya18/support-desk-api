@@ -42,7 +42,10 @@ $text = (Get-Content -Raw -LiteralPath $report)
 if ([string]::IsNullOrWhiteSpace($text) -or $text.Trim() -eq '[]') {
     $data = @()
 } else {
-    $data = @($text | ConvertFrom-Json)
+    # Windows PowerShell 5.1 передает разобранный массив по конвейеру одним
+    # объектом, поэтому массив сначала сохраняется в переменную.
+    $parsed = $text | ConvertFrom-Json
+    $data = @($parsed)
 }
 $count = $data.Count
 if (($code -eq 1 -and $count -gt 0) -or ($code -eq 0 -and $count -eq 0)) {
