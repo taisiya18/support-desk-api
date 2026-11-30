@@ -1,0 +1,31 @@
+﻿{
+    "stage":  "after",
+    "capturedAtUtc":  "2026-11-30T15:05:57.2241649Z",
+    "gitCommit":  "c90af7d58e9d595c8c7e05bafd91cbc800d82246",
+    "gitWorkingTreeDirty":  false,
+    "appImageId":  "sha256:570c1d483b00c6784f5358af9b977e0d7b96321ae175c24b36b6e310bcb3fac8",
+    "zapImageReference":  "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "zapImageId":  "sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "scanScope":  "http://app:8080/(health|me|auth/login|tickets.*)",
+    "passes":  [
+                   "anonymous",
+                   "user A (Bearer session)",
+                   "specialist S1 (Bearer session)"
+               ],
+    "activeScan":  false,
+    "sourceSha256":  {
+                         "compose.dast.yaml":  "95708064FC7D29325CBEF0457ABD6AA5587AA54C40E0783AB89367B6C9B281B4",
+                         "Dockerfile":  "4DFE9F3B83BED025F748757936DE11955159BB282591E6130601F59A4BBF4A1D",
+                         "dast/openapi.yaml":  "0E757A358A456C8E46AD0D9E69F16560E3C6581951A1EDF758988AD7F6771349",
+                         "dast/plan-anon.yaml":  "EACC57233930FC5809C5390F1DCE49FED16DB15FD2A13B84A85208BF52467508",
+                         "dast/plan-user.yaml":  "340DF1CC52181CCAF8155F407E5CB86E5F006680D9F6511AD007BCF2E5388A99",
+                         "dast/plan-specialist.yaml":  "E47B468F779461FCEA18AB04042CBD2D6CD361DAAC058D9627CDBEB9E09E26EE",
+                         "src/SupportDesk.Api/Program.cs":  "521F10955AB3AAEA2CFA47B3F5DF22C50AF2EED15F8E7CDF23CF317D9399BC8D"
+                     },
+    "reportSha256":  {
+                         "anon.json":  "5DA3C30BE586A2B6B43C365DD1D95522C211698FC2F1219C246B97C103C7A8AA",
+                         "user.json":  "8C0F613B99C864297B47DC3395BBB032CB16A4F518E23D56F1146D6A13E4EE2E",
+                         "specialist.json":  "081CBEC2778C900C4541FDCA39D3947ED2DEB355707B54D338EE259F4092D9B8"
+                     },
+    "manualChecksSha256":  "28FBCF661B213F20CE8B84B87B6EC2464B48CEAC9B0CF330C28CD5D2E3EF3711"
+}

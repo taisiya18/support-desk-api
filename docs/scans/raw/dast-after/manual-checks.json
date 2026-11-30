@@ -1,0 +1,67 @@
+﻿{
+    "checks":  [
+                   {
+                       "name":  "anonymous GET /health",
+                       "expected":  200,
+                       "actual":  200,
+                       "passed":  true,
+                       "note":  ""
+                   },
+                   {
+                       "name":  "anonymous GET /tickets",
+                       "expected":  401,
+                       "actual":  401,
+                       "passed":  true,
+                       "note":  ""
+                   },
+                   {
+                       "name":  "anonymous GET /tickets/1",
+                       "expected":  401,
+                       "actual":  401,
+                       "passed":  true,
+                       "note":  ""
+                   },
+                   {
+                       "name":  "user A GET /me",
+                       "expected":  200,
+                       "actual":  200,
+                       "passed":  true,
+                       "note":  ""
+                   },
+                   {
+                       "name":  "user A GET /tickets/1 (own)",
+                       "expected":  200,
+                       "actual":  200,
+                       "passed":  true,
+                       "note":  "note marker in body: False"
+                   },
+                   {
+                       "name":  "user A GET /tickets/2 (foreign)",
+                       "expected":  404,
+                       "actual":  404,
+                       "passed":  true,
+                       "note":  ""
+                   },
+                   {
+                       "name":  "specialist GET /tickets/1",
+                       "expected":  200,
+                       "actual":  200,
+                       "passed":  true,
+                       "note":  "note marker in body: True"
+                   }
+               ],
+    "observedHeaders":  {
+                            "GET /health":  {
+                                                "X-Content-Type-Options":  "nosniff",
+                                                "Cache-Control":  null,
+                                                "Server":  "Kestrel",
+                                                "Content-Type":  "application/json; charset=utf-8"
+                                            },
+                            "GET /tickets/1 as user A":  {
+                                                             "X-Content-Type-Options":  "nosniff",
+                                                             "Cache-Control":  null,
+                                                             "Server":  "Kestrel",
+                                                             "Content-Type":  "application/json; charset=utf-8"
+                                                         }
+                        }
+}
