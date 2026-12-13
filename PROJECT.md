@@ -282,10 +282,10 @@ docker compose down
 
 ## 14. Готовность к выпуску
 
-**Кандидат.** Коммит `93277c6`. Следующие коммиты меняют только каталог `docs/`, это проверяется командой:
+**Кандидат.** Код продукта кандидата зафиксирован в коммите `93277c6`. Оцениваемый снимок это тег `ek3`, он добавляет проверочный тест `RoleChangeTests` (цепочка [AVC-06](docs/scans/AVC-06.md)) и документы EK3, код продукта, стенд и конфигурация проверок те же. Это проверяется командой:
 
 ```text
-git diff --stat 93277c6 HEAD -- src tests Dockerfile compose.yaml compose.dast.yaml dast scripts .github
+git diff --stat 93277c6 ek3 -- src Dockerfile compose.yaml compose.dast.yaml dast scripts .github
 ```
 
 Пустой вывод означает, что код, стенд и конфигурация проверок не менялись.
